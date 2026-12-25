@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.15.2
+
+- Mac app: the side panel is redrawn only when something in it looks different. It was redrawn every 2 seconds, because
+  the memory in use changes by some bytes all the time; the app now rests when you do.
+- `install.sh` works where `SHELL` isn't set (a bare container, cron): it installed awterm, then ended with "SHELL:
+  parameter not set" instead of saying how to put it on your PATH.
+
 ## 0.15.1
 
 Fixes to how `boxes` and `train` describe your GPU computers.
