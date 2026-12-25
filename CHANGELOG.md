@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.15.1
+
+Fixes to how `boxes` and `train` describe your GPU computers.
+
+- `boxes` and `boxes <name>` show the run awterm started on a box, whatever its program is called (`bash go.sh`,
+  `python -m mypkg`), where they said nothing was running that looks like training.
+- A box that refuses ssh is no longer said to be on: a rented box that was stopped or deleted looks the same, because the
+  provider's shared address answers for it. For a box that can't be reached, `train` promises its guard only if it is on.
+- `train status` says "reaches the cap in about …" where it said "stops in about …", which read like the finish time.
+
 ## 0.15.0
 
 The first public release. It also holds everything from 0.14.1, which was not released on its own.

@@ -227,11 +227,11 @@ it for you alone, without sudo:
 
 If `~/.local/bin` isn't on your PATH, the installer says which line to add to which file; with `--add-to-path` it adds
 the line itself. Run the same command again to update. The version you had is kept, and `--rollback` puts it back.
-Other options: `--version 0.15.0`, `--dry-run` (shows what it would do, changes nothing) and `--help`. To pass options
+Other options: `--version 0.15.1`, `--dry-run` (shows what it would do, changes nothing) and `--help`. To pass options
 through the pipe:
 
 ```
-curl -fsSL https://github.com/aishwaryawambule/awterm-releases/releases/latest/download/install.sh | sh -s -- --version 0.15.0
+curl -fsSL https://github.com/aishwaryawambule/awterm-releases/releases/latest/download/install.sh | sh -s -- --version 0.15.1
 ```
 
 To read the script before you run it:
@@ -262,8 +262,8 @@ terminal.
 **Linux:**
 
 ```
-tar -xzf awterm-0.15.0-linux-x86_64.tar.gz      # or -linux-arm64; unpacks into awterm-0.15.0/
-mkdir -p ~/.local/bin && mv awterm-0.15.0/awterm ~/.local/bin/
+tar -xzf awterm-0.15.1-linux-x86_64.tar.gz      # or -linux-arm64; unpacks into awterm-0.15.1/
+mkdir -p ~/.local/bin && mv awterm-0.15.1/awterm ~/.local/bin/
 awterm
 ```
 
@@ -278,7 +278,7 @@ shasum -a 256 -c --ignore-missing SHA256SUMS     # Mac
 sha256sum -c --ignore-missing SHA256SUMS         # Linux
 ```
 
-Each file you have should say `OK`. On Windows, `Get-FileHash awterm-0.15.0-windows.zip` in PowerShell prints the
+Each file you have should say `OK`. On Windows, `Get-FileHash awterm-0.15.1-windows.zip` in PowerShell prints the
 SHA-256; compare it with that file's line in `SHA256SUMS`.
 
 ### Linux libraries
@@ -308,7 +308,7 @@ awterm inside WSL and adds an **awterm** profile to Windows Terminal, without ch
 settings. Options:
 
 - `-InstallWsl` if WSL isn't set up yet. Windows asks to restart; open Ubuntu once, then run the script again.
-- `-Version 0.15.0` for that version.
+- `-Version 0.15.1` for that version.
 - `-Distro Ubuntu` to install into that WSL distro, when you have more than one.
 - `-Rollback` puts back the version you had before the last update (an update keeps it as `~/.local/bin/awterm.old`
   inside WSL). Run it again to go forward.
