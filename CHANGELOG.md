@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.15.3
+
+- `train status`, `boxes` and the side panel say how long it is to the last step, when the training's output says which
+  step it is on out of how many ("step 36/100", "iter: [36/100]", with or without epochs). If the cap comes first, `train
+  status` says near which step it will stop the run. The pace is the run's own so far, so it can be a little late, not early.
+- `train status` shows a progress bar as it stands on a screen, not every step of it in one long line.
+- `boxes remove` takes the box's training records with it, and says when its last run may still be going there. Runs on
+  boxes removed earlier are one line in `train status`; `train forget` clears them.
+- `boxes list` and `boxes ls` do the same as `boxes`.
+- Programs in awterm (a coding agent, say) no longer lose their connection for good after a short internet drop. The API
+  relay marked itself bad after 3 calls that couldn't reach the provider, then ended at its next quiet moment, sometimes
+  many minutes later, and nothing started it again until the next prompt. Now it stays up, and every window starts it again
+  within seconds if it is gone, also while a program runs in front.
+- A relay that is only slow to answer, on a very busy computer, is no longer replaced in the middle of its calls.
+- `~/.awterm/api/relay.log` says when the relay started, and when and why it stopped.
+- `api log` no longer shows HEAD calls as "broke mid-response".
+- Mac app: programs are told that links can be clicked in awterm (`FORCE_HYPERLINK=1`, unless you set it yourself). A
+  coding agent now shows a link as its name alone, not with the whole address after it, so its tables fit the window, and
+  the address box it shows when you point at a link in a table no longer covers the name.
+
 ## 0.15.2
 
 - Mac app: the side panel is redrawn only when something in it looks different. It was redrawn every 2 seconds, because
